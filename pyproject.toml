@@ -8,6 +8,7 @@ dependencies = [
     "rich>=13.0",
     "python-dotenv>=1.0",
     "anthropic>=0.86.0",
+    "dotenv>=0.9.9",
 ]
 
 [project.scripts]
