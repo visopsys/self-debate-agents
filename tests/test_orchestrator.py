@@ -7,7 +7,7 @@ import pytest
 from src.agent import DebateAgent
 from src.display import Display
 from src.history import ConversationHistory
-from src.orchestrator import DebateOrchestrator, TOTAL_ROUNDS
+from src.orchestrator import DebateOrchestrator, DEFAULT_TOTAL_ROUNDS
 
 
 # ── ConversationHistory tests ─────────────────────────────────────────
@@ -108,7 +108,7 @@ class TestDebateOrchestrator:
         )
 
         history = orchestrator.run()
-        assert len(history.turns) == TOTAL_ROUNDS
+        assert len(history.turns) == DEFAULT_TOTAL_ROUNDS
 
     def test_alternates_for_and_against(self):
         agent_for = self._make_mock_agent("FOR", "FOR")

@@ -4,7 +4,7 @@ from .agent import DebateAgent
 from .display import Display
 from .history import ConversationHistory
 
-TOTAL_ROUNDS = 6
+DEFAULT_TOTAL_ROUNDS = 6
 
 
 class DebateOrchestrator:
@@ -21,8 +21,10 @@ class DebateOrchestrator:
         agent_for: DebateAgent,
         agent_against: DebateAgent,
         display: Display | None = None,
+        total_rounds: int = DEFAULT_TOTAL_ROUNDS,
     ) -> None:
         self.statement = statement
+        self.total_rounds = total_rounds
         self.agent_for = agent_for
         self.agent_against = agent_against
         self.history = ConversationHistory(statement)
@@ -40,7 +42,7 @@ class DebateOrchestrator:
         """
         self.display.show_debate_start(self.statement)
 
-        for round_num in range(1, TOTAL_ROUNDS + 1):
+        for round_num in range(1, self.total_rounds + 1):
             if round_num % 2 == 1:
                 agent = self.agent_for
                 role = "FOR"

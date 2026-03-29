@@ -67,12 +67,13 @@ def main() -> None:
 
     # ── Client setup ──────────────────────────────────────────────────
     client, model, provider = _build_client(console)
+    total_rounds = int(os.getenv("TOTAL_ROUNDS", "6"))
 
     # ── Get debate statement ──────────────────────────────────────────
     console.print()
     console.print("[bold bright_cyan]═══  Self-Debate Agents  ═══[/bold bright_cyan]", justify="center")
     console.print("[dim]Enter a statement and watch two AI agents debate it.[/dim]", justify="center")
-    console.print(f"[dim]Provider: {provider}  •  Model: {model}[/dim]", justify="center")
+    console.print(f"[dim]Provider: {provider}  •  Model: {model}  •  Rounds: {total_rounds}[/dim]", justify="center")
     console.print()
 
     statement = Prompt.ask("[bold]Enter your debate statement[/bold]")
@@ -94,6 +95,7 @@ def main() -> None:
         agent_for=agent_for,
         agent_against=agent_against,
         display=display,
+        total_rounds=total_rounds,
     )
 
     # ── Run the debate ────────────────────────────────────────────────
